@@ -21,9 +21,6 @@ else:
 
 #Filter users in each BMI with insomnia
 normal_insomnia = sleep_health_data[(sleep_health_data['Sleep Disorder'] == 'Insomnia') & (sleep_health_data['BMI Category'] == 'Normal')]
-normal2 = sleep_health_data[(sleep_health_data["BMI Category"] == "Normal Weight") &
-                  (sleep_health_data["Sleep Disorder"] == "Insomnia")]
-
 obese_insomnia = sleep_health_data[(sleep_health_data['Sleep Disorder'] == 'Insomnia') & (sleep_health_data['BMI Category'] == 'Obese')]
 overweight_insomnia = sleep_health_data[(sleep_health_data['Sleep Disorder'] == 'Insomnia') & (sleep_health_data['BMI Category'] == 'Overweight')]
 
