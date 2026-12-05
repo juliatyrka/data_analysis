@@ -1,17 +1,14 @@
 import pandas as pd
-import numpy as np
 from matplotlib import pyplot as plt
-import seaborn as sns
 
 premier_league = pd.read_csv('PremierLeagueMatches.csv')
+premier_league = premier_league.dropna(subset=['homeScore', 'awayScore'])
 
 #Cleaning data
-#premier_league['Attendance'] = premier_league['Attendance'].astype('int')
 premier_league['Date'] = pd.to_datetime(premier_league['Date'])
 premier_league['Day'] = premier_league['Date'].dt.day
 premier_league['Month'] = premier_league['Date'].dt.month
 premier_league['Year'] = premier_league['Date'].dt.year
-
 
 #Manchester United - won matches
 man_utd_home = premier_league[premier_league['Home Team'] == 'Manchester Utd']
@@ -35,7 +32,6 @@ print(f"Win ratio is {win_ratio_utd}%")
 expected_utd_home_goals = round(man_utd_home['homeXG'].mean(), 2)
 expected_utd_not_home_goals = round(man_utd_not_home['awayXG'].mean(), 2)
 expected_mean = (expected_utd_home_goals + expected_utd_not_home_goals) / 2
-
 
 #Is expected goals higher than real result?
 
